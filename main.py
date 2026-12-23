@@ -17,11 +17,11 @@ async def health_check():
 
 # /notes route
 @app.get("/notes", status_code=200, response_model=NotesModel)
-async def add_notes():
+async def get_notes():
     return 
 
 @app.post("/notes", status_code=201, response_model=NotesModel)
-async def get_notes(notes: NotesModel):
+async def add_notes(notes: NotesModel):
     if notes.title is None:
         raise HTTPException(status_code=400, detail="Invalid request. Empty title field.")
     return {"item": notes}
