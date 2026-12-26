@@ -13,7 +13,7 @@ class NotesBase(BaseModel):
         
 class Notes(NotesBase):
     _counter: ClassVar[count] = count(1)
-    id: int = Field(default=0, )
+    id: int = Field(default=0)
 
     @model_validator(mode="after")
     def assign_id(self):
